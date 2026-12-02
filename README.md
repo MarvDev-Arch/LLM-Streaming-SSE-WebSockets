@@ -248,4 +248,4 @@ This project is a practical exploration of real-time response delivery in LLM-po
 
 **Day 1: Completed ✅**
 
-**Next Milestone: Day 2 – Server-Sent Events (SSE).**
+**Next: Day 2 – Server-Sent Events (SSE).**
