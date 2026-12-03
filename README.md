@@ -29,7 +29,7 @@ The project also examines backpressure, buffering, token delivery, and how these
 | Programming Language | Python |
 | Framework | FastAPI |
 | Server | Uvicorn |
-| Project Status | Day 1 Completed |
+| Project Status | Day 1, 2, Completed |
 
 ## Project Objectives
 
@@ -65,11 +65,11 @@ The main objectives are to:
 
 | Day | Focus Area | Deliverable | Status |
 |---|---|---|---|
-| Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | ✅ Completed |
-| Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | ⏳ Upcoming |
+| Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | Completed |
+| Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | Completed |
 | Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration | ⏳ Upcoming |
-| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing | ⏳ Upcoming |
-| Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation | ⏳ Upcoming |
+| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Upcoming |
+| Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Upcoming |
 
 **Current Project Status: Day 1 Completed – Day 2 Upcoming.**
 
@@ -246,6 +246,35 @@ By the end of the five-day project, the expected deliverables are:
 
 This project is a practical exploration of real-time response delivery in LLM-powered applications. It combines AI engineering concepts with backend development and DevOps practices.
 
-**Day 1: Completed ✅**
+**Day 1: Completed **
 
 **Next: Day 2 – Server-Sent Events (SSE).**
+
+# Day 2 – Server-Sent Events (SSE)
+
+**Status: Completed **
+
+## Objective
+Implement Server-Sent Events using FastAPI to deliver responses progressively from the server to a browser.
+
+## Practical Activities
+- Implemented an SSE endpoint using FastAPI.
+- Used `StreamingResponse` to deliver data progressively.
+- Configured `text/event-stream`.
+- Used Python Asyncio to simulate token generation.
+- Configured CORS for frontend communication.
+- Created an HTML frontend.
+- Used JavaScript `EventSource` to receive streamed events.
+- Tested the application successfully in the browser.
+
+## What I Learned
+- How SSE delivers data from server to client.
+- How `StreamingResponse` works in FastAPI.
+- How JavaScript `EventSource` receives streamed events.
+- How asynchronous programming supports progressive delivery.
+- How CORS enables frontend-backend communication.
+
+## Conclusion
+Successfully implemented and tested an SSE application using FastAPI, Python and JavaScript. The browser displayed the generated response from the backend.
+
+**Day 2: Completed **
