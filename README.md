@@ -67,7 +67,7 @@ The main objectives are to:
 |---|---|---|---|
 | Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | Completed |
 | Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | Completed |
-| Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration | ⏳ Upcoming |
+| Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration |  Upcoming |
 | Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Upcoming |
 | Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Upcoming |
 
