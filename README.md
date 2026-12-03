@@ -279,4 +279,4 @@ Implement Server-Sent Events using FastAPI to deliver responses progressively fr
 ## Conclusion
 Successfully implemented and tested an SSE application using FastAPI, Python and JavaScript. The browser displayed the generated response from the backend.
 
-**Day 2: Completed **
+Day 2: Completed 
