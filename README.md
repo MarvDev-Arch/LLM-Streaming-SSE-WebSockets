@@ -245,8 +245,10 @@ By the end of the five-day project, the expected deliverables are:
 ## Final Note
 
 This project is a practical exploration of real-time response delivery in LLM-powered applications. It combines AI engineering concepts with backend development and DevOps practices.
+Day 1: Completed
 
-**Day 1: Completed **
+
+
 
 **Next: Day 2 – Server-Sent Events (SSE).**
 
