@@ -29,7 +29,7 @@ The project also examines backpressure, buffering, token delivery, and how these
 | Programming Language | Python |
 | Framework | FastAPI |
 | Server | Uvicorn |
-| Project Status | Day 1, 2, Completed |
+| Project Status | Day 1, 2, 3, Completed |
 
 ## Project Objectives
 
@@ -67,7 +67,7 @@ The main objectives are to:
 |---|---|---|---|
 | Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | Completed |
 | Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | Completed |
-| Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration |  Upcoming |
+| Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration | Completed|
 | Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Upcoming |
 | Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Upcoming |
 
@@ -245,12 +245,11 @@ By the end of the five-day project, the expected deliverables are:
 ## Final Note
 
 This project is a practical exploration of real-time response delivery in LLM-powered applications. It combines AI engineering concepts with backend development and DevOps practices.
-Day 1: Completed
 
-
-
+**Day 1: Completed **
 
 **Next: Day 2 – Server-Sent Events (SSE).**
+**Status: Completed ✅**
 
 # Day 2 – Server-Sent Events (SSE)
 
@@ -279,4 +278,33 @@ Implement Server-Sent Events using FastAPI to deliver responses progressively fr
 ## Conclusion
 Successfully implemented and tested an SSE application using FastAPI, Python and JavaScript. The browser displayed the generated response from the backend.
 
-Day 2: Completed 
+**Day 2: Completed **
+
+
+
+# Day 3 – WebSocket Implementation
+
+**Status: Completed ✅**
+
+## Objective
+Understand and implement WebSocket communication using FastAPI for real-time data delivery.
+
+## Practical Activities
+- Installed WebSocket dependencies using `uvicorn[standard]`.
+- Created a WebSocket endpoint using FastAPI.
+- Established a persistent client-server connection.
+- Used `send_text()` to deliver messages progressively.
+- Integrated WebSocket communication into the HTML frontend using JavaScript.
+- Tested real-time message delivery successfully in the browser.
+
+## What I Learned
+- How WebSockets support two-way communication.
+- How a client establishes a WebSocket connection.
+- How FastAPI handles WebSocket connections.
+- How messages are delivered through `send_text()`.
+- How to handle connection closure and errors.
+
+## Conclusion
+Successfully implemented and tested WebSocket communication using FastAPI and JavaScript. The browser connected to the backend and received the generated response.
+
+**Day 3: Completed ✅**
