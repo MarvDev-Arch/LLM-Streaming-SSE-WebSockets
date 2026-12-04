@@ -1,22 +1,41 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>LLM Streaming - SSE Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Streaming - SSE and WebSockets</title>
 </head>
 <body>
 
-    <h1>LLM Streaming with SSE</h1>
+    <h1>LLM Streaming Demo</h1>
 
-    <button onclick="startStreaming()">Start Streaming</button>
+    <!-- SSE Streaming -->
+    <h2>Server-Sent Events (SSE)</h2>
+
+    <button onclick="startStreaming()">Start SSE Streaming</button>
 
     <div id="output"></div>
 
+    <hr>
+
+    <!-- WebSocket Streaming -->
+    <h2>WebSocket Streaming</h2>
+
+    <button onclick="startWebSocket()">Start WebSocket</button>
+
+    <div id="ws-output"></div>
+
     <script>
+
+        // SSE Implementation
         function startStreaming() {
             const output = document.getElementById("output");
             output.innerHTML = "";
 
-            const eventSource = new EventSource("http://127.0.0.1:8000/stream");
+            const eventSource = new EventSource(
+                "http://127.0.0.1:8000/stream"
+            );
 
             eventSource.onmessage = function(event) {
                 output.innerHTML += event.data + " ";
@@ -26,6 +45,30 @@
                 eventSource.close();
             };
         }
+
+
+        // WebSocket Implementation
+        function startWebSocket() {
+            const output = document.getElementById("ws-output");
+            output.innerHTML = "";
+
+            const socket = new WebSocket(
+                "ws://127.0.0.1:8001/ws"
+            );
+
+            socket.onmessage = function(event) {
+                output.innerHTML += event.data;
+            };
+
+            socket.onclose = function() {
+                console.log("WebSocket connection closed");
+            };
+
+            socket.onerror = function(error) {
+                console.error("WebSocket error:", error);
+            };
+        }
+
     </script>
 
 </body>
