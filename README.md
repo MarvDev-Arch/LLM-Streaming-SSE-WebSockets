@@ -355,4 +355,4 @@ Understand how backpressure controls token delivery when a consumer processes da
 Successfully completed the five-day LLM Streaming project covering SSE, WebSockets, token delivery, backpressure and Docker deployment.
 
 ## Status
-**Day 4: Completed ✅**
+**Day 5: Completed ✅**
