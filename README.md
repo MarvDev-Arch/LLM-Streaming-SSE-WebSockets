@@ -29,7 +29,7 @@ The project also examines backpressure, buffering, token delivery, and how these
 | Programming Language | Python |
 | Framework | FastAPI |
 | Server | Uvicorn |
-| Project Status | Day 1, 2, 3, Completed |
+| Project Status | Day 1, 2, 3, 4, 5 Completed |
 
 ## Project Objectives
 
@@ -68,8 +68,8 @@ The main objectives are to:
 | Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | Completed |
 | Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | Completed |
 | Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration | Completed|
-| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Upcoming |
-| Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Upcoming |
+| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Completed |
+| Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Completed |
 
 **Current Project Status: Day 1 Completed – Day 2 Upcoming.**
 
@@ -308,3 +308,51 @@ Understand and implement WebSocket communication using FastAPI for real-time dat
 Successfully implemented and tested WebSocket communication using FastAPI and JavaScript. The browser connected to the backend and received the generated response.
 
 **Day 3: Completed ✅**
+
+
+
+
+# Day 4 – Backpressure and Token Delivery
+
+## Objective
+Understand how backpressure controls token delivery when a consumer processes data slower than a producer generates it.
+
+## Practical Implementation
+- Created a producer-consumer system using Python asyncio.
+- Implemented an asynchronous queue.
+- Set the queue capacity to 3 using `asyncio.Queue(maxsize=3)`.
+- Simulated a slow consumer using `asyncio.sleep(1)`.
+- Tested token production and consumption successfully.
+
+## What I Learned
+- How backpressure works.
+- How bounded queues control buffering.
+- How producer-consumer communication works.
+- How to manage token delivery when clients are slow.
+
+## Status
+**Day 4: Completed ✅**
+
+
+# Day 5 – Comparison, Docker and Final Report
+
+## Practical Work
+- Compared Server-Sent Events (SSE) and WebSockets.
+- Created a Dockerfile for the FastAPI application.
+- Created requirements.txt.
+- Built Docker image llm-streaming-app:v2.
+- Successfully deployed the application in a Docker container.
+- Tested the application through the browser.
+- Verified the FastAPI Swagger documentation.
+
+## What I Learned
+- Differences between SSE and WebSockets.
+- How to containerize a FastAPI application.
+- How to build and run Docker images.
+- How to test containerized applications.
+
+## Conclusion
+Successfully completed the five-day LLM Streaming project covering SSE, WebSockets, token delivery, backpressure and Docker deployment.
+
+## Status
+**Day 4: Completed ✅**
