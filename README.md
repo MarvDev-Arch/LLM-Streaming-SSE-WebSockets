@@ -1,358 +1,258 @@
 # LLM Streaming: SSE vs WebSockets, Backpressure and Token Delivery
 
-A five-day practical project exploring how Large Language Model (LLM) responses are delivered progressively to users. The project focuses on understanding and implementing Server-Sent Events (SSE), WebSockets, token delivery, and backpressure using Python and FastAPI.
+A five-day practical project exploring how Large Language Model (LLM) responses are delivered progressively to users. The project focuses on implementing Server-Sent Events (SSE), WebSockets, token delivery, and backpressure using Python and FastAPI.
 
 ## Project Overview
 
-Traditional API responses usually send data after the server has completed processing the request. LLM streaming allows users to receive generated responses progressively instead of waiting for the entire response.
+LLM streaming allows users to receive generated responses progressively instead of waiting for the entire response.
 
-This project explores two communication methods used for real-time data delivery:
+This project explores:
 
-- **Server-Sent Events (SSE):** Allows a server to continuously send updates to a client over an HTTP connection.
-- **WebSockets:** Provides two-way communication between a client and server over a persistent connection.
-
-The project also examines backpressure, buffering, token delivery, and how these concepts affect application performance.
+- **Server-Sent Events (SSE):** One-way communication from server to client over HTTP.
+- **WebSockets:** Two-way communication between clients and servers.
+- **Token Delivery:** Progressive delivery of generated text.
+- **Backpressure:** Managing data flow when consumers process data slower than producers generate it.
+- **Docker:** Containerizing and deploying the application.
 
 ## Project Information
 
 | Category | Details |
 |---|---|
-| Project Title | LLM Streaming: SSE vs WebSockets, Backpressure and Token Delivery |
 | Author | Ifeanyi Marvelous Akpati |
 | GitHub | MarvDev-Arch |
-| Category | DevOps Engineering / AI Engineering |
-| Difficulty | Intermediate |
 | Duration | 5 Days |
-| Start Date | 2 December 2026 |
-| Expected Completion | 6 December 2026 |
-| Development Environment | Windows 11 / VS Code |
 | Programming Language | Python |
 | Framework | FastAPI |
 | Server | Uvicorn |
-| Project Status | Day 1, 2, 3, 4, 5 Completed |
+| Containerization | Docker |
+| Project Status | Completed |
 
-## Project Objectives
-
-The main objectives are to:
-
-1. Understand how LLM response streaming works.
-2. Understand the difference between normal API responses and streaming responses.
-3. Implement Server-Sent Events using FastAPI.
-4. Implement WebSocket communication using FastAPI.
-5. Understand token generation and progressive delivery.
-6. Explore backpressure and producer-consumer patterns.
-7. Compare SSE and WebSockets based on their use cases.
-8. Containerize the application using Docker.
-9. Document the implementation, testing, and project findings.
-
-## Technologies and Tools
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| FastAPI | Building API endpoints |
-| Uvicorn | Running the FastAPI application |
+| FastAPI | API development |
+| Uvicorn | Application server |
 | SSE | Server-to-client streaming |
 | WebSockets | Bidirectional communication |
 | Asyncio | Asynchronous programming |
-| HTML, CSS and JavaScript | Frontend development |
-| Docker | Application containerization |
-| Git | Version control |
-| GitHub | Source code hosting |
-| VS Code | Development environment |
+| HTML, CSS, JavaScript | Frontend development |
+| Docker | Containerization |
+| Git and GitHub | Version control |
 
 ## Project Roadmap
 
 | Day | Focus Area | Deliverable | Status |
 |---|---|---|---|
-| Day 1 | LLM Streaming Fundamentals | Python environment, FastAPI application, Uvicorn server, Swagger UI testing and simulated token generation | Completed |
-| Day 2 | Server-Sent Events (SSE) | Functional SSE streaming endpoint and frontend integration | Completed |
-| Day 3 | WebSockets | Functional WebSocket endpoint and frontend integration | Completed|
-| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation, buffering and testing |  Completed |
-| Day 5 | Comparison, Docker and Final Report | SSE vs WebSockets comparison, Docker deployment and final documentation |  Completed |
+| Day 1 | LLM Streaming Fundamentals | Environment setup, FastAPI and simulated token generation | Completed |
+| Day 2 | Server-Sent Events | SSE endpoint and frontend integration | Completed |
+| Day 3 | WebSockets | WebSocket endpoint and frontend integration | Completed |
+| Day 4 | Backpressure and Token Delivery | Producer-consumer implementation and bounded queue | Completed |
+| Day 5 | Comparison and Docker | SSE vs WebSockets comparison, Docker deployment and final report | Completed |
 
-**Current Project Status: Day 1 Completed – Day 2 Upcoming.**
+# Day 1 – LLM Streaming Fundamentals
 
----
+**Status: Completed**
 
-## Day 1 – LLM Streaming Fundamentals
+### Practical Activities
+- Installed Python, FastAPI and Uvicorn.
+- Created and activated a Python virtual environment.
+- Created a FastAPI application.
+- Tested the application using Swagger UI.
+- Implemented simulated token generation using Python asyncio.
 
-**Status: ✅ Completed**
+### Learning Outcomes
+- Understood LLM streaming fundamentals.
+- Learned the difference between normal and streaming responses.
+- Understood tokens, latency and buffering.
+- Learned asynchronous programming basics.
 
-### 1. Day 1 Objective
+# Day 2 – Server-Sent Events (SSE)
 
-The objective of Day 1 was to understand the fundamentals of LLM streaming, explore how tokens are generated, and prepare the development environment for implementing streaming applications.
+**Status: Completed**
 
-### 2. Topics Covered
+### Practical Activities
+- Implemented an SSE endpoint using FastAPI.
+- Used `StreamingResponse` to deliver data progressively.
+- Configured `text/event-stream`.
+- Used Python asyncio to simulate token generation.
+- Configured CORS.
+- Created an HTML frontend.
+- Integrated JavaScript `EventSource`.
+- Tested streaming successfully in the browser.
 
-The following concepts were studied:
+### Learning Outcomes
+- How SSE delivers data from server to client.
+- How FastAPI handles streaming responses.
+- How EventSource receives streamed events.
+- How asynchronous programming supports progressive delivery.
 
-- **Large Language Models (LLMs):** AI models that understand and generate human language.
-- **LLM Streaming:** Delivering generated responses progressively instead of waiting for the complete response.
-- **Tokens:** Small units of text processed or generated by an LLM.
-- **Normal API Response:** The server sends the complete response after processing.
-- **Streaming Response:** The server sends response data progressively as it becomes available.
-- **Latency:** The time taken before a user starts receiving a response.
-- **Buffering:** Temporarily storing data before delivering it.
-- **Server-Sent Events (SSE):** A method for sending continuous updates from a server to a client.
-- **WebSockets:** A communication protocol that supports two-way communication between a client and server.
-- **Backpressure:** A situation where a data consumer cannot process incoming data as quickly as it is being produced.
+# Day 3 – WebSocket Implementation
 
-### 3. Development Environment Setup
+**Status: Completed**
 
-The following tools were installed and configured:
+### Practical Activities
+- Installed WebSocket dependencies using `uvicorn[standard]`.
+- Created a WebSocket endpoint using FastAPI.
+- Established client-server communication.
+- Used `send_text()` to deliver messages progressively.
+- Integrated WebSockets into the HTML frontend.
+- Tested real-time message delivery in the browser.
 
-- Python 3.14.10
-- Visual Studio Code
-- Python Virtual Environment
-- FastAPI
-- Uvicorn
+### Learning Outcomes
+- How WebSockets support two-way communication.
+- How to establish persistent connections.
+- How to send messages through WebSockets.
+- How to handle connection errors and disconnections.
 
-### 4. Project Implementation
+# Day 4 – Backpressure and Token Delivery
+
+**Status: Completed**
+
+### Practical Activities
+- Created a producer-consumer system using Python asyncio.
+- Implemented an asynchronous queue.
+- Set queue capacity to 3 using `asyncio.Queue(maxsize=3)`.
+- Simulated a slow consumer using `asyncio.sleep(1)`.
+- Tested token production and consumption.
+
+### Learning Outcomes
+- Understanding backpressure.
+- How bounded queues control buffering.
+- How producer-consumer communication works.
+- How to manage token delivery when clients are slow.
+
+# Day 5 – Comparison, Docker and Final Report
+
+**Status: Completed**
+
+### SSE vs WebSockets Comparison
+
+| Feature | SSE | WebSockets |
+|---|---|---|
+| Communication | One-way | Two-way |
+| Protocol | HTTP | WebSocket |
+| Connection | Persistent HTTP connection | Persistent WebSocket connection |
+| Keep-alive | Periodic heartbeat messages | Ping/pong frames |
+| Reconnection | Automatic with EventSource | Requires manual implementation |
+| Bidirectional | No | Yes |
+| Firewall Support | Generally works with HTTP infrastructure | May require WebSocket proxy support |
+| Browser Support | EventSource API | WebSocket API |
+| Best Use Case | Notifications and LLM token streaming | Chat and interactive real-time applications |
+
+### Docker Implementation
 
 The following activities were completed:
 
-1. Created the project directory.
-2. Created and activated a Python virtual environment.
-3. Installed FastAPI and Uvicorn.
-4. Verified the installed dependencies.
-5. Created the initial FastAPI application.
-6. Started the application using Uvicorn.
-7. Accessed the application through the browser.
-8. Opened FastAPI Swagger UI for API testing.
-9. Implemented a simulated token generator using Python asynchronous programming.
+- Created a Dockerfile.
+- Created `requirements.txt`.
+- Built the Docker image `llm-streaming-app:v2`.
+- Started the application inside a Docker container.
+- Tested the application through the browser.
+- Verified the FastAPI Swagger documentation.
 
-### 5. Simulated Token Generation
+### Docker Deployment Scope
 
-A simple asynchronous token generator was implemented to demonstrate how an LLM can generate text progressively.
+The Docker image serves the SSE application only.
 
-The implementation uses:
+To run the WebSocket or backpressure demonstrations, change the Dockerfile CMD to the appropriate application entry point:
 
-- Python `asyncio`
-- An asynchronous generator
-- A `for` loop to process words
-- `asyncio.sleep()` to simulate a delay between generated words
+- SSE: `sse.main:app`
+- WebSocket: `websocket_app.main:app`
+- Backpressure: `backpressure.main:app`
 
-**Note:** This Day 1 implementation demonstrates simulated token generation on the server. Actual client-side streaming will be implemented using SSE and WebSockets in the following project stages.
+Each application can be run independently.
 
-### 6. Application Testing
+### Docker Security Improvements
 
-The following components were tested during Day 1:
+Following mentor feedback, the Dockerfile was improved to include:
 
-| Test | Expected Result | Status |
-|---|---|---|
-| Python installation | Python version displayed successfully | ✅ Completed |
-| Virtual environment | Environment created and activated | ✅ Completed |
-| FastAPI installation | FastAPI installed successfully | ✅ Completed |
-| Uvicorn installation | Uvicorn installed successfully | ✅ Completed |
-| Application startup | FastAPI application runs locally | ✅ Completed |
-| Browser access | Application accessible through browser | ✅ Completed |
-| Swagger UI | API documentation accessible through `/docs` | ✅ Completed |
-| Simulated token generation | Asynchronous token generation demonstrated | ✅ Completed |
+- A pinned Python base image.
+- A dedicated non-root application user.
+- A Docker HEALTHCHECK instruction.
+- Application execution without root privileges.
 
-### 7. Screenshots
+### Automated Testing and CI
 
-Screenshots documenting the Day 1 implementation are stored in:
+The project includes:
 
-`screenshots/day1/`
+- Pytest automated tests for the home and SSE endpoints.
+- GitHub Actions workflow.
+- Dockerfile validation using Hadolint.
+- Automated Docker image build.
 
-The screenshots cover:
+The local automated tests passed successfully: **2 passed**.
 
-- Python environment setup
-- FastAPI and Uvicorn installation
-- FastAPI application running in the browser
-- Swagger UI documentation
-- API endpoint testing
-- Simulated token generation
-- Token generation result
+### Learning Outcomes
 
-### 8. Day 1 Learning Outcomes
+- Differences between SSE and WebSockets.
+- Docker image creation and container deployment.
+- Container security and health monitoring.
+- Automated testing with Pytest.
+- CI automation using GitHub Actions.
+- Managing application dependencies.
 
-At the end of Day 1, the following concepts and practical skills were covered:
+# Known Limitations
 
-- Understanding the fundamentals of LLM streaming.
-- Understanding the difference between normal and streaming API responses.
-- Understanding tokens and progressive response generation.
-- Understanding the purpose of SSE and WebSockets.
-- Understanding latency, buffering, and backpressure.
-- Setting up a Python development environment.
-- Building and running a basic FastAPI application.
-- Testing API endpoints using Swagger UI.
-- Implementing a simulated asynchronous token generator.
+- The Docker image currently serves the SSE application only.
+- WebSocket and backpressure demonstrations run independently.
+- The backpressure implementation uses simulated tokens rather than a live LLM.
+- The WebSocket implementation is a demonstration and does not include production-grade reconnection management.
+- The project does not yet include integration with an actual LLM provider.
 
-### 9. Day 1 Conclusion
+# Future Improvements
 
-Day 1 was successfully completed. The development environment was configured, the FastAPI application was created and tested, and a simulated asynchronous token generator was implemented.
+- Integrate a real LLM API for token generation.
+- Containerize SSE and WebSocket applications separately.
+- Add more automated tests for WebSocket and backpressure functionality.
+- Improve monitoring and logging.
+- Add production-grade connection management.
+- Expand CI/CD automation.
 
-The project is now ready to proceed to Day 2, which will focus on implementing Server-Sent Events (SSE) for progressive response delivery.
-
----
-
-## Project Directory Structure
+# Project Directory Structure
 
 ```text
 LLM-Streaming-SSE-WebSockets/
-│
 ├── sse/
 │   └── main.py
-│
 ├── websocket_app/
-│
+│   └── main.py
 ├── backpressure/
-│
+│   └── main.py
 ├── frontend/
-│
+│   └── index.html
 ├── documentation/
 │   ├── Day1-Streaming-Fundamentals.md
 │   ├── Day2-SSE-Implementation.md
 │   ├── Day3-WebSocket-Implementation.md
-│   ├── Day4-Backpressure-Testing.md
-│   └── Day5-Final-Report.md
-│
+│   ├── Day4-Backpressure-Implementation.md
+│   └── Day5-Docker-Deployment-and-Final-Report.md
 ├── screenshots/
 │   ├── day1/
 │   ├── day2/
 │   ├── day3/
 │   ├── day4/
 │   └── day5/
-│
 ├── tests/
-│
+│   └── test_sse.py
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── requirements.txt
 ├── Dockerfile
 ├── .gitignore
 └── README.md
 ```
 
-## Final Project Deliverables
+# Final Conclusion
 
-By the end of the five-day project, the expected deliverables are:
+Successfully completed the five-day LLM Streaming project, covering streaming fundamentals, SSE, WebSockets, backpressure, token delivery, Docker deployment, automated testing and CI.
 
-1. A working FastAPI application.
-2. A functional SSE streaming implementation.
-3. A functional WebSocket implementation.
-4. A backpressure and token delivery demonstration.
-5. A comparison of SSE and WebSockets.
-6. A Dockerized application.
-7. Technical documentation for all five days.
-8. Screenshots showing practical implementation and testing.
-9. Source code hosted on GitHub.
+The project provided practical experience in combining backend development, asynchronous programming, real-time communication and DevOps practices.
 
-## Project Repository
+**Project Status: COMPLETED – ALL FIVE DAYS.**
 
-**GitHub Repository:** `MarvDev-Arch/LLM-Streaming-SSE-WebSockets`
+## GitHub Repository
 
-## Final Note
-
-This project is a practical exploration of real-time response delivery in LLM-powered applications. It combines AI engineering concepts with backend development and DevOps practices.
-
-**Day 1: Completed **
-
-**Next: Day 2 – Server-Sent Events (SSE).**
-**Status: Completed ✅**
-
-# Day 2 – Server-Sent Events (SSE)
-
-**Status: Completed **
-
-## Objective
-Implement Server-Sent Events using FastAPI to deliver responses progressively from the server to a browser.
-
-## Practical Activities
-- Implemented an SSE endpoint using FastAPI.
-- Used `StreamingResponse` to deliver data progressively.
-- Configured `text/event-stream`.
-- Used Python Asyncio to simulate token generation.
-- Configured CORS for frontend communication.
-- Created an HTML frontend.
-- Used JavaScript `EventSource` to receive streamed events.
-- Tested the application successfully in the browser.
-
-## What I Learned
-- How SSE delivers data from server to client.
-- How `StreamingResponse` works in FastAPI.
-- How JavaScript `EventSource` receives streamed events.
-- How asynchronous programming supports progressive delivery.
-- How CORS enables frontend-backend communication.
-
-## Conclusion
-Successfully implemented and tested an SSE application using FastAPI, Python and JavaScript. The browser displayed the generated response from the backend.
-
-**Day 2: Completed **
-
-
-
-# Day 3 – WebSocket Implementation
-
-**Status: Completed ✅**
-
-## Objective
-Understand and implement WebSocket communication using FastAPI for real-time data delivery.
-
-## Practical Activities
-- Installed WebSocket dependencies using `uvicorn[standard]`.
-- Created a WebSocket endpoint using FastAPI.
-- Established a persistent client-server connection.
-- Used `send_text()` to deliver messages progressively.
-- Integrated WebSocket communication into the HTML frontend using JavaScript.
-- Tested real-time message delivery successfully in the browser.
-
-## What I Learned
-- How WebSockets support two-way communication.
-- How a client establishes a WebSocket connection.
-- How FastAPI handles WebSocket connections.
-- How messages are delivered through `send_text()`.
-- How to handle connection closure and errors.
-
-## Conclusion
-Successfully implemented and tested WebSocket communication using FastAPI and JavaScript. The browser connected to the backend and received the generated response.
-
-**Day 3: Completed ✅**
-
-
-
-
-# Day 4 – Backpressure and Token Delivery
-
-## Objective
-Understand how backpressure controls token delivery when a consumer processes data slower than a producer generates it.
-
-## Practical Implementation
-- Created a producer-consumer system using Python asyncio.
-- Implemented an asynchronous queue.
-- Set the queue capacity to 3 using `asyncio.Queue(maxsize=3)`.
-- Simulated a slow consumer using `asyncio.sleep(1)`.
-- Tested token production and consumption successfully.
-
-## What I Learned
-- How backpressure works.
-- How bounded queues control buffering.
-- How producer-consumer communication works.
-- How to manage token delivery when clients are slow.
-
-## Status
-**Day 4: Completed ✅**
-
-
-# Day 5 – Comparison, Docker and Final Report
-
-## Practical Work
-- Compared Server-Sent Events (SSE) and WebSockets.
-- Created a Dockerfile for the FastAPI application.
-- Created requirements.txt.
-- Built Docker image llm-streaming-app:v2.
-- Successfully deployed the application in a Docker container.
-- Tested the application through the browser.
-- Verified the FastAPI Swagger documentation.
-
-## What I Learned
-- Differences between SSE and WebSockets.
-- How to containerize a FastAPI application.
-- How to build and run Docker images.
-- How to test containerized applications.
-
-## Conclusion
-Successfully completed the five-day LLM Streaming project covering SSE, WebSockets, token delivery, backpressure and Docker deployment.
-
-## Status
-**Day 5: Completed ✅**
+https://github.com/MarvDev-Arch/LLM-Streaming-SSE-WebSockets

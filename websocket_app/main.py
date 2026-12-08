@@ -3,7 +3,6 @@ import asyncio
 
 app = FastAPI(title="LLM Streaming - WebSocket Project")
 
-
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
     await websocket.accept()
@@ -17,3 +16,7 @@ async def websocket_endpoint(websocket: WebSocket):
 
     except WebSocketDisconnect:
         print("Client disconnected")
+
+    finally:
+        if websocket.client_state.name == "CONNECTED":
+            await websocket.close()
