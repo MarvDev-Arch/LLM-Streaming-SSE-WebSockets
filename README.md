@@ -324,7 +324,206 @@ websocket-backpressure-tests
 <img width="1917" height="1077" alt="websocket-backpressure-tests" src="https://github.com/user-attachments/assets/3f36b6ad-e797-4cfd-894a-1e15640b4ac3" />
 
 
-
-
-
 successful Test Results
+
+
+# FINAL PROJECT SUMMARY
+## LLM Streaming: SSE vs WebSockets, Backpressure and Token Delivery
+
+**Author:** Ifeanyi Marvelous Akpati  
+**GitHub:** MarvDev-Arch  
+**Project Duration:** 5 Days  
+**Category:** Devops Engineer 
+**Repository:** LLM-Streaming-SSE-WebSockets
+
+## 1. Project Overview
+
+This project focused on understanding how Large Language Model (LLM) responses can be streamed to users instead of waiting for the entire response to be generated.
+
+The project covered three major areas: Server-Sent Events (SSE), WebSockets, and backpressure. It also involved building a streaming application with Python and FastAPI, testing the implementations, and deploying the application using Docker.
+
+The main objective was to understand how streaming works, compare different communication methods, and demonstrate how to manage token delivery when a producer generates data faster than a consumer can process it.
+
+## 2. Activities Completed
+
+### Day 1 – Streaming Fundamentals
+
+- Set up the Python development environment and virtual environment.
+- Installed FastAPI and Uvicorn.
+- Created the initial streaming application.
+- Practised asynchronous programming using `async`, `await`, `yield`, and `asyncio.sleep()`.
+- Tested the application using FastAPI Swagger UI.
+
+**What I learned:** How asynchronous programming works and how an application can generate and deliver responses in smaller pieces.
+
+### Day 2 – Server-Sent Events (SSE)
+
+- Implemented an SSE endpoint using FastAPI `StreamingResponse`.
+- Used the `text/event-stream` content type.
+- Connected the frontend using JavaScript `EventSource`.
+- Tested the streaming endpoint through the browser.
+
+**What I learned:** SSE allows a server to continuously send updates to a client over an HTTP connection. It is useful for applications that mainly need server-to-client communication.
+
+### Day 3 – WebSockets
+
+- Created a WebSocket endpoint using FastAPI.
+- Implemented streaming responses in smaller pieces.
+- Handled client disconnections.
+- Added connection closure after the response was completed.
+- Tested the WebSocket connection from the frontend.
+
+**What I learned:** WebSockets support two-way communication between a client and server through a persistent connection. They are useful for interactive applications that need communication in both directions.
+
+### Day 4 – Backpressure and Token Delivery
+
+- Implemented an asynchronous producer-consumer model.
+- Used `asyncio.Queue` to manage token delivery.
+- Set a maximum queue capacity of three tokens in the initial implementation.
+- Tested how the producer waits when the consumer is slower.
+- Created a separate measurement script to record producer waiting time.
+
+**What I learned:** Backpressure helps control data flow when a producer generates data faster than a consumer can process it. A bounded queue prevents the application from accumulating too many pending tokens.
+
+### Day 5 – Docker, Testing and Final Documentation
+
+- Created a Dockerfile for the application.
+- Built the Docker image successfully.
+- Ran the application inside a Docker container.
+- Tested the application through its local endpoint and Swagger UI.
+- Created automated tests for SSE, WebSockets, and backpressure.
+- Added a GitHub Actions CI workflow for automated testing, Dockerfile linting, and image building.
+- Completed the project comparison and documentation.
+
+**What I learned:** Docker makes it easier to package and run applications consistently, while automated testing helps identify problems before deployment.
+
+## 3. SSE vs WebSockets Comparison
+
+| Feature | SSE | WebSockets |
+|---|---|---|
+| Communication | Server to client | Two-way |
+| Protocol | HTTP | WebSocket |
+| Connection | Persistent HTTP stream | Persistent WebSocket connection |
+| Frontend API | EventSource | WebSocket |
+| Best use | Live updates and streamed responses | Interactive real-time applications |
+
+Both technologies can support streaming, but the appropriate choice depends on the communication requirements of the application.
+
+## 4. Measured Backpressure Results
+
+A practical experiment was conducted using an asynchronous queue with a maximum capacity of two tokens.
+
+The producer generated eight tokens, while the consumer processed each token with a delay of 0.8 seconds.
+
+### Results
+
+| Measurement | Result |
+|---|---:|
+| Total execution time | 6.491 seconds |
+| Maximum producer wait | 0.816 seconds |
+| Average producer wait | 0.508 seconds |
+| Queue capacity | 2 tokens |
+| Consumer delay | 0.8 seconds |
+| Total tokens | 8 |
+
+### Observation
+
+The producer initially added tokens without waiting. When the queue became full, it had to wait for the consumer to process existing tokens before adding more.
+
+This confirmed that backpressure prevents a faster producer from overwhelming a slower consumer.
+
+The experiment demonstrated how bounded queues help control token delivery and manage differences in processing speed.
+
+The measurement output was saved in `results/backpressure-measurement.log`.
+
+## 5. Automated Testing Results
+
+Five automated tests were successfully executed.
+
+| Test | Result |
+|---|---|
+| SSE home endpoint | Passed |
+| SSE streaming endpoint | Passed |
+| WebSocket streaming | Passed |
+| WebSocket connection closure | Passed |
+| Producer waits when queue is full | Passed |
+
+**Final result: 5 passed, 1 warning.**
+
+The warning was a Starlette deprecation warning relating to the use of `httpx` with `starlette.testclient`. It did not affect the successful execution of the tests.
+
+## 6. Docker Implementation
+
+The application was containerized using Docker.
+
+The Docker image was built, and a container was started successfully. The application was accessed through its local HTTP endpoint, and the Swagger UI was also tested.
+
+The Dockerfile was improved to include:
+
+- A pinned Python base image.
+- A non-root application user.
+- A health check.
+- Application dependencies.
+- The Uvicorn startup command.
+
+The default Docker configuration starts the SSE application. The WebSocket and backpressure implementations remain separate application modules.
+
+## 7. CI/CD Implementation
+
+A GitHub Actions workflow was created under:
+
+`.github/workflows/ci.yml`
+
+The workflow is configured to:
+
+1. Check out the repository.
+2. Set up Python.
+3. Install project dependencies.
+4. Run automated tests using pytest.
+5. Lint the Dockerfile using Hadolint.
+6. Build the Docker image.
+
+This provides an automated validation process whenever changes are pushed to the main branch or a pull request is created.
+
+The workflow configuration was added to the project; its successful execution should be confirmed in the GitHub Actions tab.
+
+## 8. Key Lessons Learned
+
+During this project, I gained practical knowledge of:
+
+- LLM response streaming.
+- Server-Sent Events and WebSockets.
+- Python asynchronous programming.
+- FastAPI application development.
+- Producer-consumer architecture.
+- Backpressure and bounded queues.
+- Token delivery and processing delays.
+- Automated testing with pytest.
+- Docker image creation and container deployment.
+- GitHub Actions and CI/CD workflow configuration.
+
+## 9. Challenges and Areas for Improvement
+
+Some challenges encountered during the project included configuring WebSocket support, resolving Python dependency issues, managing Docker container startup, and handling Git synchronization.
+
+The project also identified areas for further improvement:
+
+- Add more comprehensive tests for concurrent connections.
+- Conduct larger backpressure and load-testing experiments.
+- Improve token delivery latency measurements.
+- Deploy the WebSocket application as a separate Docker service.
+- Resolve the test-client deprecation warning.
+- Add monitoring and performance dashboards.
+
+## 10. Conclusion
+
+The five-day project provided practical experience in building and understanding streaming applications using Python and FastAPI.
+
+I successfully implemented SSE and WebSocket streaming, demonstrated backpressure using an asynchronous producer-consumer model, recorded actual producer waiting times, and completed five automated tests.
+
+I also containerized the SSE application with Docker and configured a GitHub Actions workflow for automated validation.
+
+Overall, the project improved my understanding of streaming architecture, asynchronous programming, token delivery, application testing, containerization, and CI/CD.
+
+The completed work provides a foundation for developing more advanced LLM streaming applications and improving their performance in production environments.
+
