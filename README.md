@@ -334,7 +334,7 @@ successful Test Results
 **GitHub:** MarvDev-Arch  
 **Project Duration:** 5 Days  
 **Category:** Devops Engineer 
-**Repository:** LLM-Streaming-SSE-WebSockets
+**Repository:** https://github.com/MarvDev-Arch/LLM-Streaming-SSE-WebSockets/
 
 ## 1. Project Overview
 
