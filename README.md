@@ -259,54 +259,42 @@ https://github.com/MarvDev-Arch/LLM-Streaming-SSE-WebSockets
 
 
 
+
+
+
+
+
+
+
 # OBSERVATION ( CORRECTED)
 
 
-Measured Backpressure Results
+## Measured Backpressure Results
 
 A practical experiment was conducted using an asynchronous queue with a maximum capacity of two tokens.
 
 The producer generated eight tokens, while the consumer processed each token with a delay of 0.8 seconds.
 
-Backpressure Implementation
+### Backpressure Implementation
 
 
 
-Results
+### Results
 
-Measurement
+| Measurement | Result |
+|---|---:|
+| Total execution time | 6.491 seconds |
+| Maximum producer wait | 0.816 seconds |
+| Average producer wait | 0.508 seconds |
+| Queue capacity | 2 tokens |
+| Consumer delay | 0.8 seconds |
+| Total tokens | 8 |
 
-Result
-
-Total execution time
-
-6.491 seconds
-
-Maximum producer wait
-
-0.816 seconds
-
-Average producer wait
-
-0.508 seconds
-
-Queue capacity
-
-2 tokens
-
-Consumer delay
-
-0.8 seconds
-
-Total tokens
-
-8
-
-Actual Experiment Output
+### Actual Experiment Output
 
 
 
-Observation
+### Observation
 
 The producer initially added tokens without waiting. When the queue became full, it had to wait for the consumer to process existing tokens before adding more.
 
@@ -314,14 +302,16 @@ This confirms that backpressure prevents the producer from overwhelming a slower
 
 The experiment demonstrates how bounded queues help control token delivery and manage differences in processing speed.
 
-Automated Test 
+### Automated Test
 
 The project also includes tests for WebSocket streaming, connection closure, and producer blocking when the queue is full.
 
-WebSocket and Backpressure Test Code
+#### WebSocket and Backpressure Test Code
 
 
 
 All five automated tests passed successfully.
 
-Successful Test Results
+#### Successful Test Results
+
+sful Test Results
